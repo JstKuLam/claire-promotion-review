@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claire — Promotion Presentation Speaking Script</title>
+  <link rel="icon" href="./assets/mobvista-logo.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./assets/Inter-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./assets/Inter-Bold.woff2') format('woff2');
+    }
+
+    :root {
+      --bg: #f8f9fc;
+      --card-bg: #ffffff;
+      --text: #17171d;
+      --text-muted: #64748b;
+      --primary: #9644ff;
+      --primary-deep: #7022d8;
+      --primary-light: #f4efff;
+      --green: #15994a;
+      --green-light: #eefbf3;
+      --border: #e2e8f0;
+      --highlight: #fff3c4;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --card-bg: #1a1d26;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #b379ff;
+      --primary-deep: #9644ff;
+      --primary-light: #231936;
+      --green: #4ade80;
+      --green-light: #12281c;
+      --border: #2e3444;
+      --highlight: #453712;
+      --header-bg: rgba(26, 29, 38, 0.92);
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    /* Top Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo {
+      height: 28px;
+      width: auto;
+    }
+
+    .header-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .header-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff !important;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-deep);
+      border-color: var(--primary-deep);
+    }
+
+    .pill-group {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .pill-btn {
+      padding: 5px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn.active {
+      background: var(--card-bg);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+    }
+
+    .sidebar-heading {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .nav-item a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .nav-item.active a {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-num {
+      display: inline-block;
+      width: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Overview Banner */
+    .overview-banner {
+      background: linear-gradient(135deg, var(--primary-light), var(--card-bg));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .overview-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Slide Card */
+    .slide-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 90px;
+      transition: border-color 0.2s;
+    }
+    .slide-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .slide-card-header {
+      padding: 16px 24px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .slide-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slide-num-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .slide-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .slide-meta-chips {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .chip.time {
+      color: var(--primary);
+      background: var(--primary-light);
+      border-color: transparent;
+    }
+
+    .slide-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .slide-thumbnail-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slide-thumbnail {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .objective-box {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .objective-box strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Script Box */
+    .script-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .script-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+      padding: 20px 24px;
+      border-radius: 10px;
+      border-left: 3px solid var(--primary);
+      font-family: inherit;
+    }
+
+    .script-text p {
+      margin-bottom: 12px;
+    }
+    .script-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .kw {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .kw-green {
+      font-weight: 700;
+      color: var(--green);
+    }
+    .num {
+      font-weight: 700;
+      background: var(--primary-light);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .tips-box {
+      background: var(--green-light);
+      border: 1px solid rgba(21, 153, 74, 0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--green);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .tips-icon {
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .slide-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      header, .sidebar, .overview-banner, .btn, .pill-group {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+        display: block;
+      }
+      .slide-card {
+        page-break-inside: avoid;
+        border: 1px solid #ddd;
+        box-shadow: none;
+        margin-bottom: 24px;
+      }
+      .slide-body {
+        grid-template-columns: 200px 1fr;
+        padding: 16px;
+      }
+      .script-text {
+        font-size: 13px;
+        background: transparent;
+        border-left: 2px solid #9644ff;
+        padding: 0 0 0 12px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <img src="./assets/mobvista-logo.svg" alt="Mobvista Logo" class="header-logo">
+      <div class="header-title">
+        <h1>Claire — Promotion Speaking Script</h1>
+        <p>Client Growth Manager · Vietnam · Affiliate Department</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="pill-group" role="group" aria-label="Language selector">
+        <button class="pill-btn active" id="btn-en" onclick="setLang('en')">English</button>
+        <button class="pill-btn" id="btn-vn" onclick="setLang('vn')">Tiếng Việt</button>
+        <button class="pill-btn" id="btn-both" onclick="setLang('both')">Bilingual</button>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Font size selector">
+        <button class="pill-btn" onclick="adjustFontSize(-1)">A-</button>
+        <button class="pill-btn" onclick="adjustFontSize(1)">A+</button>
+      </div>
+
+      <button class="btn" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+      <button class="btn" onclick="window.print()">🖨️ Print / PDF</button>
+      <a href="index.html" class="btn btn-primary" target="_blank">🖥️ Open Slides Deck</a>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-heading">
+        <span>Table of Contents</span>
+        <span>13 Slides</span>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item active"><a href="#slide-1"><span class="nav-num">01</span> Cover</a></li>
+        <li class="nav-item"><a href="#slide-2"><span class="nav-num">02</span> Agenda</a></li>
+        <li class="nav-item"><a href="#slide-3"><span class="nav-num">03</span> 01 · About Me</a></li>
+        <li class="nav-item"><a href="#slide-4"><span class="nav-num">04</span> 02 · Scorecard</a></li>
+        <li class="nav-item"><a href="#slide-5"><span class="nav-num">05</span> 02 · Diversification</a></li>
+        <li class="nav-item"><a href="#slide-6"><span class="nav-num">06</span> 03 · iKame Case</a></li>
+        <li class="nav-item"><a href="#slide-7"><span class="nav-num">07</span> 03 · GreenSM Case</a></li>
+        <li class="nav-item"><a href="#slide-8"><span class="nav-num">08</span> 04 · Cultural Values</a></li>
+        <li class="nav-item"><a href="#slide-9"><span class="nav-num">09</span> 05 · H2 North Star</a></li>
+        <li class="nav-item"><a href="#slide-10"><span class="nav-num">10</span> 05 · Execution Plan</a></li>
+        <li class="nav-item"><a href="#slide-11"><span class="nav-num">11</span> 06 · Market Outlook</a></li>
+        <li class="nav-item"><a href="#slide-12"><span class="nav-num">12</span> 06 · Resource Ask</a></li>
+        <li class="nav-item"><a href="#slide-13"><span class="nav-num">13</span> Thank You &amp; Q&amp;A</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="content">
+
+      <!-- Overview Stats -->
+      <div class="overview-banner">
+        <div>
+          <h2 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Executive Presentation Overview</h2>
+          <p style="font-size: 13px; color: var(--text-muted);">Recommended total speaking duration: <strong>10 to 12 minutes</strong></p>
+        </div>
+        <div class="overview-stats">
+          <div class="stat-item">
+            <span class="stat-val">13</span>
+            <span class="stat-lbl">Slides</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">~1,450</span>
+            <span class="stat-lbl">Total Words</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">11m 30s</span>
+            <span class="stat-lbl">Est. Time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">102% / 108%</span>
+            <span class="stat-lbl">Rev / Profit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 1 -->
+      <article class="slide-card" id="slide-1">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 01</span>
+            <span class="slide-title">Cover — Promotion Presentation</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~40s</span>
+            <span class="chip">Introduction</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_1.png" alt="Slide 1 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Open with poise and authority, framing the presentation as proof of next-level readiness and H2 strategic growth.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Good morning/afternoon, leadership team and colleagues.</p>
+                <p>I am very honored to present my promotion review today for the <span class="kw">Client Growth Manager</span> position in Vietnam, within the Affiliate Department.</p>
+                <p>In the first half of 2026, my journey was not just about exceeding our revenue and profit targets—more importantly, it was about proving our ability to <span class="kw">protect business growth under pressure</span>, lead through crisis decisively, and unlock sustainable strategic pathways for Mobvista.</p>
+                <p>Today, I am excited to share this journey with you and outline our strategic roadmap for H2.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Kính chào Ban Giám đốc và các anh chị em đồng nghiệp.</p>
+                <p>Hôm nay, em rất vinh dự được trình bày bài Promotion Presentation cho vị trí <span class="kw">Client Growth Manager</span> tại thị trường Việt Nam thuộc Affiliate Department.</p>
+                <p>Trong nửa đầu năm 2026, câu chuyện của em không chỉ dừng lại ở việc vượt các chỉ tiêu về doanh thu và lợi nhuận, mà quan trọng hơn là chứng minh năng lực <span class="kw">bảo vệ tăng trưởng</span>, khả năng giải quyết khủng hoảng quyết liệt và mở ra các hướng đi chiến lược bền vững cho công ty.</p>
+                <p>Hôm nay, em xin phép được chia sẻ chi tiết về hành trình này và tầm nhìn hành động cho giai đoạn H2 sắp tới.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Warm smile, steady eye contact, and open posture. Pause slightly before introducing your new target title: <em>Client Growth Manager</em>.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2 -->
+      <article class="slide-card" id="slide-2">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 02</span>
+            <span class="slide-title">Agenda</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~30s</span>
+            <span class="chip">Structure</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_2.png" alt="Slide 2 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Walk through the 6 core presentation sections with clear signposting.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>My presentation today covers six core sections:</p>
+                <p><strong>1.</strong> A brief introduction to my background and operating style.<br>
+                <strong>2.</strong> Our H1 financial performance and key business milestones.<br>
+                <strong>3.</strong> Two real-world case studies demonstrating crisis leadership and margin protection.<br>
+                <strong>4.</strong> My self-evaluation against Mobvista’s five cultural values.<br>
+                <strong>5.</strong> Our strategic development plan and growth targets for H2 2026.<br>
+                <strong>6.</strong> And finally, market observations and key resource recommendations to scale our success.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Bài trình bày của em hôm nay gồm 6 phần trọng tâm:</p>
+                <p><strong>1.</strong> Giới thiệu ngắn gọn về bản thân và phong cách vận hành.<br>
+                <strong>2.</strong> Tổng kết kết quả kinh doanh và các cột mốc tài chính nổi bật trong H1.<br>
+                <strong>3.</strong> Hai case study thực chiến minh chứng cho năng lực ứng biến và bảo vệ lợi nhuận.<br>
+                <strong>4.</strong> Tự đánh giá mức độ gắn kết với 5 giá trị văn hóa cốt lõi của Mobvista.<br>
+                <strong>5.</strong> Kế hoạch hành động chiến lược cho nửa cuối năm 2026.<br>
+                <strong>6.</strong> Và cuối cùng là góc nhìn về xu hướng thị trường cùng đề xuất phân bổ nguồn lực để tối ưu hóa hiệu quả.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Keep the cadence swift and structured. Do not linger on agenda items—move smoothly to section 01.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3 -->
+      <article class="slide-card" id="slide-3">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 03</span>
+            <span class="slide-title">01 · About Me</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~50s</span>
+            <span class="chip">Self Introduction</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_3.png" alt="Slide 3 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Define personal identity: commercially ambitious, sharp operator, focused on durable partnerships.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Starting with my background: I completed my <span class="num">first full year</span> with the company in July 2026, based in Vietnam.</p>
+                <p>My operating philosophy thrives at the intersection of <span class="kw">commercial ambition</span>, rapid learning, and measurable business impact.</p>
+                <p>With an operating style centered on being <span class="kw">"Sharp · Agile · Relentlessly forward"</span>, my foremost focus within the mobile advertising ecosystem is driving profitable growth and building durable, high-trust client partnerships for Mobvista.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Bắt đầu với phần giới thiệu về bản thân: Em vừa hoàn thành tròn <span class="num">1 năm</span> đồng hành cùng công ty vào tháng 7/2026 vừa qua tại thị trường Việt Nam.</p>
+                <p>Kim chỉ nam trong công việc của em luôn là nơi hội tụ giữa <span class="kw">tham vọng thương mại</span>, tốc độ học hỏi nhanh và tạo ra tác động đo lường được bằng số liệu thực tế.</p>
+                <p>Với phong cách vận hành <span class="kw">"Sharp · Agile · Relentlessly forward"</span> (Sắc bén, linh hoạt và luôn tiến về phía trước), mục tiêu lớn nhất của em trong hệ sinh thái Mobile Advertising là xây dựng mối quan hệ đối tác bền vững và mang lại tăng trưởng có lợi nhuận thực chất cho Mobvista.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Emphasize the 3 key operating adjectives: <em>Sharp</em> (decisive), <em>Agile</em> (flexible), and <em>Relentlessly Forward</em> (momentum).</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4 -->
+      <article class="slide-card" id="slide-4">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 04</span>
+            <span class="slide-title">02 · Performance Scorecard &amp; Milestones</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 15s</span>
+            <span class="chip">Financial Proof</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_4.png" alt="Slide 4 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Anchor on 3 financial proofs: Revenue 102%, Profit 108%, Global #1 &amp; #2 rankings, Margin 40-50%.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Looking at our H1 2026 performance scorecard, all financial targets closed above plan—with <span class="kw">gross profit growing even faster than topline revenue</span>:</p>
+                <p>• <strong>Revenue:</strong> reached <span class="num">$670,238</span>, delivering <span class="kw">102%</span> of our H1 target.<br>
+                • <strong>Gross Profit:</strong> reached <span class="num">$316,875</span>, achieving <span class="kw">108%</span> of target.<br>
+                • Our market standing was strongly validated, ranking as the <span class="kw">#1 global partner for iKame</span> and <span class="kw">#2 for GreenSM</span>.</p>
+                <p>Most importantly, profit margins across our major gaming campaigns remained exceptionally robust between <span class="kw-green">40% and 50%</span>, reflecting disciplined execution and tight cost control.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Bước vào kết quả H1 2026, toàn bộ các chỉ tiêu tài chính đều đã về đích vượt kế hoạch, đặc biệt là <span class="kw">tốc độ tăng trưởng lợi nhuận cao hơn tốc độ tăng doanh thu</span>:</p>
+                <p>• <strong>Doanh thu:</strong> H1 đạt <span class="num">$670,238</span> — tương đương <span class="kw">102%</span> KPI được giao.<br>
+                • <strong>Lợi nhuận gộp:</strong> đạt <span class="num">$316,875</span> — đạt <span class="kw">108%</span> kế hoạch H1.<br>
+                • Đồng thời, uy tín của chúng ta được khẳng định rõ nét khi được xếp hạng <span class="kw">Đối tác số 1 toàn cầu của iKame</span> và <span class="kw">Top 2 của GreenSM</span>.</p>
+                <p>Đặc biệt, biên lợi nhuận (profit margin) xuyên suốt các chiến dịch Gaming trọng điểm luôn được giữ vững ở mức rất cao, từ <span class="kw-green">40% đến 50%</span>. Điều này chứng minh chất lượng thực thi và khả năng kiểm soát chi phí tối ưu của team.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Deliver numbers with punch. Highlight that profit (108%) outpaced revenue (102%)—this is a key indicator of commercial quality.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 5 -->
+      <article class="slide-card" id="slide-5">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 05</span>
+            <span class="slide-title">02 · Portfolio Diversification</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 15s</span>
+            <span class="chip">Portfolio Growth</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_5.png" alt="Slide 5 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Show balance between core engine defense (US Casual 44%) and expanding 3 new non-gaming verticals.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Beyond headline numbers, H1 marked significant progress in diversifying our portfolio:</p>
+                <p>We firmly protected our core growth engine—US casual games—which contributed <span class="num">44%</span> of total H1 revenue.</p>
+                <p>Simultaneously, I proactively unlocked three new vertical growth engines to reduce concentration risk:<br>
+                <strong>1.</strong> Pioneering Vietnam's first IAP case study with <span class="kw">Varmeta</span> on iOS.<br>
+                <strong>2.</strong> Partnering effectively with <span class="kw">Techcombank</span> in Banking, sustaining high-quality users and stable CASA ratios.<br>
+                <strong>3.</strong> Delivering consistent volume and profitability with <span class="kw">Gapu</span>.</p>
+                <p>As a result, our customer retention reached <span class="kw-green">53%</span>, alongside expanding traffic into Thailand, Philippines, Laos, Russia, the UK, and Germany.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Không chỉ đạt số, H1 còn đánh dấu bước chuyển mình quan trọng về cơ cấu danh mục khách hàng:</p>
+                <p>Chúng ta tiếp tục bảo vệ vững chắc cỗ máy tăng trưởng cốt lõi là Casual Games tại thị trường US, đóng góp <span class="num">44%</span> tổng doanh thu H1.</p>
+                <p>Đồng thời, em đã chủ động mở ra 3 hướng đi mới để phân tán rủi ro:<br>
+                <strong>1.</strong> Tiên phong triển khai thành công case study app IAP đầu tiên tại Việt Nam với <span class="kw">Varmeta</span> trên iOS.<br>
+                <strong>2.</strong> Hợp tác hiệu quả cùng <span class="kw">Techcombank</span> trong mảng Banking, duy trì lượng người dùng chất lượng cao và tỷ lệ CASA ổn định.<br>
+                <strong>3.</strong> Duy trì volume và lợi nhuận đều đặn từ <span class="kw">Gapu</span>.</p>
+                <p>Nhờ đó, tỷ lệ giữ chân khách hàng (Retention) đạt <span class="kw-green">53%</span>, song song với việc mở rộng traffic sang các thị trường mới như Thái Lan, Philippines, Lào, Nga, Anh và Đức.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Frame Varmeta as an innovation pioneer (first iOS IAP case study in VN) and Techcombank as strategic enterprise non-gaming proof.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 6 -->
+      <article class="slide-card" id="slide-6">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 06</span>
+            <span class="slide-title">03 · Next-Level Readiness: iKame Crisis Recovery</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 30s</span>
+            <span class="chip">Crisis Leadership</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_6.png" alt="Slide 6 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Demonstrate crisis management and structured 3-step recovery during the critical month 4 IVT event.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Moving into next-level readiness, I’d like to share two real-world case studies demonstrating crisis leadership. The first is our iKame partnership:</p>
+                <p>In February 2026, during the critical fourth month of collaboration, campaigns were abruptly paused due to an AppLovin MAX IVT warning.</p>
+                <p>I immediately stepped in as the primary owner to manage the situation:<br>
+                • <span class="kw">Step 01 (Verify):</span> Directly validated the warning with AppLovin MAX within 24 hours.<br>
+                • <span class="kw">Step 02 (Align):</span> Organized an emergency alignment meeting between iKame and our CSM team to diagnose root causes and reset preventive protocols.<br>
+                • <span class="kw">Step 03 (Rebuild):</span> Engaged an objective third party for damage assessment, fully restoring client confidence.</p>
+                <p>The result: In March, campaigns <span class="kw-green">resumed in full</span>, achieving 100% volume recovery and stronger month-over-month growth.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Tiếp theo, em xin chia sẻ 2 case study chứng minh năng lực sẵn sàng cho vai trò mới. Đầu tiên là bài học biến khủng hoảng thành cơ hội với đối tác chiến lược iKame.</p>
+                <p>Vào tháng 2/2026, đúng vào tháng thứ 4 hợp tác, toàn bộ chiến dịch bất ngờ bị tạm dừng do cảnh báo lưu lượng không hợp lệ (IVT) từ AppLovin MAX.</p>
+                <p>Trước tình thế đó, em đã lập tức đứng ra làm đầu mối chịu trách nhiệm chính:<br>
+                • <span class="kw">Bước 1 (Verify):</span> Trực tiếp xác thực mức độ rủi ro với AppLovin MAX trong vòng 24 giờ.<br>
+                • <span class="kw">Bước 2 (Align):</span> Tổ chức họp khẩn giữa iKame và đội ngũ CSM để mổ xẻ nguyên nhân gốc rễ, đồng thời thiết lập lại toàn bộ quy trình kiểm duyệt và protocol phòng ngừa rủi ro.<br>
+                • <span class="kw">Bước 3 (Rebuild):</span> Làm việc với bên thứ ba độc lập để đánh giá thiệt hại minh bạch, khôi phục hoàn toàn niềm tin từ khách hàng.</p>
+                <p>Kết quả là ngay trong tháng 3, các chiến dịch đã được <span class="kw-green">mở lại toàn bộ</span>, volume hồi phục 100% và tăng trưởng MoM bền vững.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Speak with calm confidence. Emphasize that taking ownership early turned a potential relationship breaker into a stronger long-term partnership.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 7 -->
+      <article class="slide-card" id="slide-7">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 07</span>
+            <span class="slide-title">03 · Next-Level Readiness: GreenSM Negotiation</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 20s</span>
+            <span class="chip">Commercial Rigor</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_7.png" alt="Slide 7 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Showcase commercial negotiation rigor: "Facts over bluff", protecting $8,000 margin without losing client goodwill.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>The second case study highlights commercial negotiation with GreenSM:</p>
+                <p>Following a data discrepancy between AppsFlyer and backend reporting, the client demanded a <span class="num">$10,000</span> compensation penalty.</p>
+                <p>Instead of conceding or engaging in subjective debate, I anchored our position on <span class="kw">"Facts over bluff"</span>:<br>
+                • I cross-checked benchmarks across other affiliate networks to prove their compensation demand was completely unsupported.<br>
+                • At the same time, I clearly articulated the business risk of traffic interruption if unreasonable terms continued.</p>
+                <p>The outcome: We settled at just <span class="num">$2,000</span>—successfully protecting <span class="kw-green">$8,000 in direct margin</span> for Mobvista (<span class="kw-green">80% penalty reduction</span>), while preserving relationship equity and optimization room for our CSM team.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Case study thứ hai là câu chuyện đàm phán dựa trên dữ liệu thực tế với khách hàng GreenSM.</p>
+                <p>Khi có sự sai lệch số liệu giữa AppsFlyer và hệ thống backend, phía GreenSM đã đưa ra yêu cầu phạt bồi thường lên tới <span class="num">$10,000</span>.</p>
+                <p>Thay vì nhượng bộ hoặc tranh cãi cảm tính, em chọn lập trường: <span class="kw">"Firm, factual and transparent"</span> — Kiên định, dựa trên sự thật và minh bạch:<br>
+                • Em tiến hành đối chiếu chéo (cross-check) dữ liệu với các mạng affiliate khác, chỉ ra rằng mức phạt $10K của họ là hoàn toàn vô căn cứ.<br>
+                • Đồng thời, em nêu rõ rủi ro gián đoạn nguồn traffic chất lượng nếu họ tiếp tục giữ yêu sách không hợp lý.</p>
+                <p>Kết quả: Chúng ta đã chốt mức đền bù cuối cùng chỉ còn <span class="num">$2,000</span> — bảo vệ thành công <span class="kw-green">$8,000 lợi nhuận trực tiếp</span> cho Mobvista (<span class="kw-green">giảm 80% mức phạt</span>), mà vẫn duy trì quan hệ đối tác và tạo dư địa cho team CSM tối ưu hóa.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Emphasize the contrast between $10K demand vs $2K final settlement. Stress that market facts, not emotion, won the negotiation.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 8 -->
+      <article class="slide-card" id="slide-8">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 08</span>
+            <span class="slide-title">04 · Mobvista Cultural Value Self-Evaluation</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 15s</span>
+            <span class="chip">Company Values</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_8.png" alt="Slide 8 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Translate the 5 Mobvista core values into concrete daily decisions and business outcomes.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Regarding Mobvista’s core cultural values, I believe company values should be demonstrated through daily decisions, not just statements:</p>
+                <p><strong>A. Keep Starting Up:</strong> Pioneered the Varmeta IAP model without any local blueprint in Vietnam.<br>
+                <strong>B. Ownership:</strong> Acted as primary owner to resolve iKame's IVT warning early.<br>
+                <strong>C. Simple &amp; Reliable:</strong> Used verifiable cross-network data benchmarks to keep GreenSM negotiations objective.<br>
+                <strong>D. Backbone; Disagree &amp; Commit:</strong> Pushed back firmly against unsupported claims to safeguard $8,000 in company margin.<br>
+                <strong>E. Believe in Compound Interest:</strong> Built sustainable workflows and long-term optimization frameworks that compound value over time.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Đối với 5 giá trị văn hóa của Mobvista, em luôn tâm niệm giá trị thực sự nằm ở hành động và quyết định hàng ngày:</p>
+                <p><strong>1. "Keep Starting Up":</strong> Chủ động khai phá mô hình IAP cho Varmeta dù thị trường VN chưa từng có case study mẫu nào trước đó.<br>
+                <strong>2. "Ownership":</strong> Luôn là người đứng mũi chịu sào, xử lý dứt điểm cảnh báo IVT của iKame từ sớm.<br>
+                <strong>3. "Simple &amp; Reliable":</strong> Lấy dữ liệu minh bạch, có đối chứng làm chuẩn mực đàm phán với GreenSM.<br>
+                <strong>4. "Backbone; Disagree &amp; Commit":</strong> Dám kiên quyết phản biện yêu sách vô lý để bảo vệ $8,000 lợi nhuận cho công ty.<br>
+                <strong>5. "Believe in Compound Interest":</strong> Không chỉ nhìn vào cái lợi trước mắt, mà luôn xây dựng quy trình vận hành dài hạn để tạo giá trị tích lũy theo thời gian.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Highlight items A (Keep Starting Up) and D (Backbone) as your standout demonstrations, then tie all 5 into a unified operating mindset.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 9 -->
+      <article class="slide-card" id="slide-9">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 09</span>
+            <span class="slide-title">05 · Strategic Development Plan: H2 North Star</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 15s</span>
+            <span class="chip">H2 Targets</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_9.png" alt="Slide 9 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Present clear, ambitious H2 targets: Revenue $813K, Profit $381K, expansion into PK/TH/MY, 10 new clients.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Looking ahead to H2 2026, my North Star is: <span class="kw">Profitable scale backed by a more diversified client portfolio</span>.</p>
+                <p>Our financial targets:<br>
+                • <strong>H2 Revenue Target:</strong> <span class="num">$813,535</span> (a 21% increase over H1).<br>
+                • <strong>H2 Gross Profit Target:</strong> <span class="num">$381,540</span> (a 20% increase over H1).<br>
+                • <strong>Priority expansion markets:</strong> <span class="kw">Pakistan, Thailand, and Malaysia</span>.</p>
+                <p>Our business growth metrics:<br>
+                • <strong>Acquire:</strong> Onboard <span class="kw">10 new enterprise clients</span>.<br>
+                • <strong>Expand:</strong> Deliver <span class="kw">20% growth</span> across existing key accounts.<br>
+                • <strong>Retain:</strong> Maintain client churn strictly below <span class="kw-green">30%</span>.<br>
+                • <strong>Market Rank:</strong> Cement our position in <span class="kw">Top 3 Games &amp; Apps</span>, and break into <span class="kw">Top 5 Non-Gaming</span>.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Nhìn về nửa cuối năm 2026, mục tiêu North Star của em là: <span class="kw">Tăng trưởng quy mô có lợi nhuận trên một nền tảng khách hàng đa dạng hơn</span>.</p>
+                <p>Về chỉ số tài chính:<br>
+                • <strong>Mục tiêu Doanh thu H2:</strong> <span class="num">$813,535</span> (tăng hơn 21% so với H1).<br>
+                • <strong>Mục tiêu Lợi nhuận gộp:</strong> <span class="num">$381,540</span> (tăng hơn 20% so với H1).<br>
+                • <strong>Thị trường trọng điểm mở rộng:</strong> <span class="kw">Pakistan, Thái Lan và Malaysia</span>.</p>
+                <p>Về chỉ số tăng trưởng kinh doanh:<br>
+                • <strong>Acquire:</strong> Mang về <span class="kw">10 khách hàng doanh nghiệp mới</span>.<br>
+                • <strong>Expand:</strong> Tăng trưởng <span class="kw">20%</span> doanh thu trên các tài khoản hiện hữu.<br>
+                • <strong>Retain:</strong> Kiểm soát tỷ lệ churn khách hàng dưới <span class="kw-green">30%</span>.<br>
+                • <strong>Vị thế:</strong> Duy trì Top 3 trong mảng Games &amp; Apps, và vươn lên Top 5 mảng Non-Gaming.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Frame the H2 ambition as multi-dimensional: topline revenue, bottom-line profit, geographic breadth, and tier-1 market ranking.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 10 -->
+      <article class="slide-card" id="slide-10">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 10</span>
+            <span class="slide-title">05 · Strategic Development Plan: Execution Priorities</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 25s</span>
+            <span class="chip">Execution Roadmap</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_10.png" alt="Slide 10 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Articulate 3 concrete execution pillars: New verticals (CPS, OTT, Banking), Key Account scaling, and a repeatable Acquisition Engine.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>To achieve these targets, my execution centers on three pillars:</p>
+                <p><strong>First, Vertical Focus:</strong> Introducing <span class="kw">CPS campaigns in E-commerce</span>; capturing surging UA demand in licensed <span class="kw">OTT and Streaming platforms</span>; and replicating our Techcombank success across <span class="kw">Fintech and Banking</span>.</p>
+                <p><strong>Second, Key Account Scaling:</strong> Expanding into new game titles and working directly with the app team at <span class="kw">iKame</span>; launching retargeting campaigns for <span class="kw">GreenSM</span>; and scaling Android volume for <span class="kw">TCB and Varmeta</span>.</p>
+                <p><strong>Third, a repeatable New-Customer Engine:</strong> Driving direct B2B meetings, establishing referral partnerships with top MMPs like <span class="kw">AppsFlyer, Adjust, and Airbridge</span>, and co-hosting industry webinars on analytics and attribution.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Để hiện thực hóa mục tiêu trên, em sẽ tập trung vào 3 mũi nhọn thực thi:</p>
+                <p><strong>Thứ nhất, Mở rộng Vertical:</strong> Đẩy mạnh E-commerce với mô hình <span class="kw">CPS</span>; đón đầu nhu cầu UA của các nền tảng <span class="kw">OTT/Streaming bản quyền</span>; và nhân rộng tệp Fintech/Banking từ thành công của <span class="kw">Techcombank</span>.</p>
+                <p><strong>Thứ hai, Đào sâu Key Account:</strong> Mở rộng thêm các tựa game mới và làm việc trực tiếp với App Team của <span class="kw">iKame</span>; triển khai chiến dịch Retargeting cho <span class="kw">GreenSM</span>; đẩy mạnh volume Android cho <span class="kw">TCB và Varmeta</span>.</p>
+                <p><strong>Thứ ba, Cỗ máy tìm kiếm khách hàng mới (New-Customer Engine):</strong> Không chỉ tìm kiếm thụ động, em sẽ đẩy mạnh gặp gỡ B2B trực tiếp, tận dụng mạng lưới referral từ các đối tác MMP hàng đầu như <span class="kw">AppsFlyer, Adjust, Airbridge</span>, và đồng tổ chức các buổi webinar chuyên sâu về Analytics và MMP.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Speak with tactical authority. Highlight MMP partnerships (AppsFlyer, Adjust, Airbridge) as strong referral funnels that give Mobvista an unfair advantage.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 11 -->
+      <article class="slide-card" id="slide-11">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 11</span>
+            <span class="slide-title">06 · Insights &amp; Future Outlook: Market Dynamics</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 20s</span>
+            <span class="chip">Market Insights</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_11.png" alt="Slide 11 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Showcase strategic macro vision: capture emerging opportunities while proactively hedging market risks.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Looking at market dynamics in H2, rapid shifts make diversification both our biggest opportunity and our best risk hedge:</p>
+                <p>On the <span class="kw-green">opportunity side</span>:<br>
+                • US IAA budgets are actively migrating toward Vietnam, Turkey, Japan, and Korea.<br>
+                • Casual apps are shifting toward hybrid IAP monetization models.<br>
+                • Premium TV/OTT platforms and Fintech apps are increasing UA budgets and upgrading their MMP stacks.</p>
+                <p>On the <span class="kw">risk side</span>:<br>
+                • Persistent ad fraud requires strict quality controls to prevent client churn.<br>
+                • Chinese and Indian networks are establishing local sales teams in Vietnam, intensifying competition.<br>
+                • And a cooling domestic gaming market underscores why vertical diversification is mission-critical.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Về bối cảnh thị trường H2, sự dịch chuyển đang diễn ra rất nhanh, và đa dạng hóa chính là cơ hội lớn nhất đồng thời là tấm lá chắn phòng thủ tốt nhất:</p>
+                <p>Về <span class="kw-green">cơ hội</span>:<br>
+                • Ngân sách IAA từ US đang có xu hướng dịch chuyển mạnh về các thị trường VN, Thổ Nhĩ Kỳ, Nhật Bản và Hàn Quốc.<br>
+                • Các app thuần IAA đang chuyển dịch mạnh sang mô hình Hybrid kết hợp IAP.<br>
+                • Các ứng dụng TV/OTT bản quyền và Fintech đang tăng mạnh chi tiêu UA và nâng cấp hệ thống MMP.</p>
+                <p>Về <span class="kw">rủi ro cần phòng ngừa</span>:<br>
+                • Vấn nạn Ad Fraud vẫn phức tạp, đòi hỏi phải kiểm duyệt chặt chẽ để tránh churn khách hàng.<br>
+                • Sự cạnh tranh gay gắt từ các mạng lưới của Trung Quốc và Ấn Độ đang đổ bộ xây dựng sales team tại Việt Nam.<br>
+                • Và sự chững lại của thị trường game nội địa nhắc nhở chúng ta không bao giờ được phép phụ thuộc vào một ngành duy nhất.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Balance enthusiasm for growth opportunities with realistic risk management. This demonstrates mature managerial judgment.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 12 -->
+      <article class="slide-card" id="slide-12">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 12</span>
+            <span class="slide-title">06 · Insights &amp; Outlook: Resource Ask &amp; Close</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~1m 00s</span>
+            <span class="chip">The Ask &amp; Pitch</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_12.png" alt="Slide 12 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Deliver a clear, actionable resource request (CPA bandwidth) and synthesize the 3 pillars of promotion readiness.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>To ensure we maximize these H2 opportunities, I have one key strategic recommendation:</p>
+                <p><span class="kw">Allocating additional bandwidth to our CPA Team</span> to strengthen precision tracking, accelerate campaign launches, scale volume faster, and optimize conversion rates (CVR).</p>
+                <p>In summary, across three pillars:<br>
+                <strong>1. Exceed:</strong> Surpassing H1 targets with healthy 40–50% margins.<br>
+                <strong>2. Protect:</strong> Safeguarding accounts and profitability through decisive crisis leadership.<br>
+                <strong>3. Scale:</strong> Expanding H2 through structured portfolio diversification.</p>
+                <p>I am fully ready and energized to step into the <span class="kw">Client Growth Manager</span> role and drive Mobvista's next chapter of growth.</p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Để đảm bảo hiện thực hóa tối đa các cơ hội trong H2, em có một đề xuất chiến lược:</p>
+                <p><span class="kw">Đó là xin cấp thêm bandwidth cho đội ngũ CPA Team</span> nhằm tăng cường năng lực tracking chuẩn xác, rút ngắn thời gian launch campaign, scale volume nhanh hơn và tối ưu hóa tỷ lệ chuyển đổi (CVR).</p>
+                <p>Tóm lại, qua 3 trụ cột:<br>
+                <strong>1. Exceed:</strong> Vượt chỉ tiêu H1 với biên lợi nhuận khỏe mạnh 40-50%.<br>
+                <strong>2. Protect:</strong> Bảo vệ tài khoản và lợi nhuận qua khả năng lãnh đạo xử lý khủng hoảng.<br>
+                <strong>3. Scale:</strong> Sẵn sàng mở rộng quy mô H2 bằng chiến lược đa dạng hóa bài bản.</p>
+                <p>Em tin tưởng rằng mình đã chuẩn bị đầy đủ năng lực, sự quyết tâm và tư duy chiến lược để đảm nhận trọng trách <span class="kw">Client Growth Manager</span>, đồng hành cùng Mobvista bứt phá mạnh mẽ hơn nữa.</p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Finish strong and assertive. Connect the CPA resource ask directly to unlocking more revenue and margin for Mobvista.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 13 -->
+      <article class="slide-card" id="slide-13">
+        <div class="slide-card-header">
+          <div class="slide-badge">
+            <span class="slide-num-tag">Slide 13</span>
+            <span class="slide-title">Thank You &amp; Q&amp;A</span>
+          </div>
+          <div class="slide-meta-chips">
+            <span class="chip time">⏱️ ~30s</span>
+            <span class="chip">Closing</span>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-thumbnail-wrap">
+            <img src="./preview_slides/slide_13.png" alt="Slide 13 Preview" class="slide-thumbnail" loading="lazy">
+            <div class="objective-box">
+              <strong>🎯 Objective</strong>
+              Gracious, confident closing, opening the floor for discussion and Q&amp;A.
+            </div>
+          </div>
+          <div class="script-container">
+            <div class="script-content lang-en">
+              <div class="script-text">
+                <p>Thank you very much, leadership team and colleagues, for your time, attention, and continuous support.</p>
+                <p>I look forward to your feedback and am now open for any questions or discussion.</p>
+                <p><strong>Thank you!</strong></p>
+              </div>
+            </div>
+            <div class="script-content lang-vn" style="display: none;">
+              <div class="script-text">
+                <p>Em xin chân thành cảm ơn Ban Giám đốc và các anh chị em đã lắng nghe bài trình bày của em ngày hôm nay.</p>
+                <p>Em rất mong nhận được những nhận xét, đóng góp quý báu và sẵn sàng giải đáp mọi câu hỏi của mọi người.</p>
+                <p><strong>Em xin cảm ơn ạ!</strong></p>
+              </div>
+            </div>
+            <div class="tips-box">
+              <span class="tips-icon">💡</span>
+              <div><strong>Delivery Tip:</strong> Open hands, relaxed smile, inviting questions with confidence.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    // Language Toggle
+    function setLang(mode) {
+      document.getElementById('btn-en').classList.toggle('active', mode === 'en');
+      document.getElementById('btn-vn').classList.toggle('active', mode === 'vn');
+      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+
+      const enBlocks = document.querySelectorAll('.lang-en');
+      const vnBlocks = document.querySelectorAll('.lang-vn');
+
+      if (mode === 'en') {
+        enBlocks.forEach(el => { el.style.display = 'block'; });
+        vnBlocks.forEach(el => el.style.display = 'none');
+      } else if (mode === 'vn') {
+        enBlocks.forEach(el => el.style.display = 'none');
+        vnBlocks.forEach(el => { el.style.display = 'block'; });
+      } else if (mode === 'both') {
+        enBlocks.forEach(el => { el.style.display = 'block'; });
+        vnBlocks.forEach(el => { el.style.display = 'block'; });
+      }
+    }
+
+    // Font Size Adjust
+    let currentFontSize = 16;
+    function adjustFontSize(delta) {
+      currentFontSize = Math.min(Math.max(13, currentFontSize + delta), 22);
+      document.querySelectorAll('.script-text').forEach(el => {
+        el.style.fontSize = currentFontSize + 'px';
+      });
+    }
+
+    // Dark/Light Theme Toggle
+    function toggleTheme() {
+      const body = document.body;
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('theme-btn').textContent = isDark ? '🌙 Dark' : '☀️ Light';
+    }
+
+    // Active Sidebar Spy
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          document.querySelectorAll('.nav-item').forEach(item => {
+            const link = item.querySelector('a');
+            if (link.getAttribute('href') === '#' + id) {
+              item.classList.add('active');
+            } else {
+              item.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    document.querySelectorAll('.slide-card').forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
