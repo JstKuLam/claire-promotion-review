@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Claire's H1 2026 promotion review presentation" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%239644ff%22/><path d=%22M17 18h10l5 12 5-12h10v28h-8V30l-5 12h-4l-5-12v16h-8z%22 fill=%22white%22/></svg>" />
+  <title>Claire — Promotion Presentation</title>
+  <style>
+    @font-face {
+      font-family: "MV Sans";
+      src: url("./assets/Inter-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MV Sans";
+      src: url("./assets/Inter-Bold.woff2") format("woff2");
+      font-weight: 700 900;
+      font-display: swap;
+    }
+
+    :root {
+      --purple: #9644ff;
+      --purple-deep: #7022d8;
+      --green: #67ed93;
+      --ink: #111111;
+      --muted: #66646c;
+      --line: #dddde2;
+      --paper: #ffffff;
+      --lavender: #f4efff;
+      --mint: #eefbf3;
+      --blue: #edf3ff;
+      --warm: #fff4ee;
+      --slide-w: 1600;
+      --slide-h: 900;
+      --scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #d9d9dd;
+      color: var(--ink);
+      font-family: "MV Sans", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+    }
+    .deck {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(var(--slide-w) * 1px);
+      height: calc(var(--slide-h) * 1px);
+      transform: translate(-50%, -50%) scale(var(--scale));
+      transform-origin: center;
+      background: var(--paper);
+      box-shadow: 0 30px 90px rgb(0 0 0 / 18%);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      padding: 82px 96px 72px;
+      background: var(--paper);
+    }
+    .slide.active { display: block; animation: reveal .42s cubic-bezier(.2,.7,.2,1); }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .brand {
+      position: absolute;
+      right: 74px;
+      top: 46px;
+      width: 150px;
+      height: auto;
+    }
+    .section-kicker {
+      position: absolute;
+      left: 96px;
+      top: 47px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+    .footer {
+      position: absolute;
+      left: 96px;
+      right: 74px;
+      bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #8b8990;
+      font-size: 12px;
+      letter-spacing: .05em;
+    }
+    .slide-no { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 700; }
+    .edge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      background: var(--purple);
+    }
+    .edge.green { background: var(--green); }
+    .edge.blue { background: #9bb8ff; }
+    .edge.split { background: linear-gradient(180deg, var(--purple) 0 50%, var(--green) 50% 100%); }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 78px; line-height: .99; letter-spacing: -.055em; }
+    h2 { font-size: 49px; line-height: 1.07; letter-spacing: -.035em; max-width: 1160px; }
+    h3 { font-size: 23px; line-height: 1.18; letter-spacing: -.015em; }
+    .lede { font-size: 24px; line-height: 1.45; color: var(--muted); }
+    .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+    .muted { color: var(--muted); }
+    .purple { color: var(--purple); }
+    .green-ink { color: #15994a; }
+
+    .title-row { margin-top: 24px; }
+    .rule { height: 1px; background: var(--line); margin-top: 28px; }
+    .takeaway {
+      position: absolute;
+      left: 96px;
+      bottom: 69px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .takeaway strong { color: var(--ink); }
+
+    /* Cover */
+    .cover {
+      padding: 0;
+      background:
+        radial-gradient(circle at 84% 18%, rgb(103 237 147 / 20%), transparent 23%),
+        radial-gradient(circle at 69% 72%, rgb(150 68 255 / 16%), transparent 29%),
+        linear-gradient(128deg, #fff 0 55%, #f6f8ff 55% 100%);
+    }
+    .cover .brand { left: 82px; right: auto; top: 62px; width: 182px; }
+    .cover-copy { position: absolute; left: 82px; top: 230px; width: 760px; }
+    .cover .eyebrow { margin-bottom: 25px; }
+    .cover h1 span { color: var(--purple); }
+    .cover-meta { margin-top: 42px; display: flex; gap: 50px; font-size: 17px; }
+    .cover-meta strong { display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .cover-visual { position: absolute; right: 70px; top: 155px; width: 570px; height: 535px; }
+    .window {
+      position: absolute;
+      border: 1px solid rgb(17 17 17 / 10%);
+      background: rgb(255 255 255 / 80%);
+      box-shadow: 0 24px 60px rgb(52 30 83 / 10%);
+      backdrop-filter: blur(9px);
+    }
+    .window.one { left: 52px; top: 52px; width: 445px; height: 246px; }
+    .window.two { left: 0; top: 278px; width: 355px; height: 170px; }
+    .window.three { right: 0; top: 324px; width: 295px; height: 150px; }
+    .window-bar { height: 31px; background: var(--ink); display: flex; gap: 7px; align-items: center; padding-left: 12px; }
+    .window-bar i { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .55; }
+    .spark { width: 100%; height: calc(100% - 31px); }
+    .cover-mark { position: absolute; right: -7px; top: 4px; display: grid; place-items: center; width: 48px; height: 48px; color: #fff; background: var(--purple); font-size: 22px; }
+    .cover-foot { position: absolute; left: 82px; bottom: 55px; color: var(--muted); font-size: 14px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 96px; margin-top: 76px; align-items: start; }
+    .about-statement { font-size: 36px; line-height: 1.22; letter-spacing: -.025em; }
+    .about-statement .accent { background: linear-gradient(transparent 62%, rgb(103 237 147 / 55%) 62%); }
+    .profile-lines { border-top: 2px solid var(--ink); }
+    .profile-line { display: grid; grid-template-columns: 150px 1fr; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
+    .profile-line b { color: var(--muted); text-transform: uppercase; font-size: 13px; letter-spacing: .12em; padding-top: 4px; }
+    .first-year { margin-top: 34px; display: flex; align-items: baseline; gap: 17px; }
+    .first-year strong { font-size: 94px; letter-spacing: -.07em; color: var(--purple); }
+    .first-year span { font-size: 19px; max-width: 200px; line-height: 1.25; }
+
+    /* Scorecard */
+    .score-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 68px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    .metric { position: relative; padding: 34px 40px 36px 0; min-height: 240px; }
+    .metric + .metric { border-left: 1px solid var(--line); padding-left: 40px; }
+    .metric-label { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .metric-value { margin-top: 22px; font-size: 61px; line-height: 1; font-weight: 700; letter-spacing: -.055em; }
+    .metric-target { margin-top: 14px; font-size: 21px; }
+    .metric-target b { color: var(--purple); }
+    .margin-ribbon { display: grid; grid-template-columns: 260px 1fr 240px; align-items: center; margin-top: 48px; gap: 34px; }
+    .margin-ribbon strong { font-size: 46px; letter-spacing: -.04em; }
+    .margin-track { height: 18px; background: #ececf0; position: relative; }
+    .margin-track::before { content: ""; position: absolute; left: 40%; width: 10%; top: 0; bottom: 0; background: linear-gradient(90deg, var(--purple), var(--green)); }
+    .margin-track::after { content: "40% — 50%"; position: absolute; left: 40%; top: 29px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .rank { text-align: right; font-size: 18px; line-height: 1.45; }
+    .rank b { font-size: 28px; color: var(--purple); }
+
+    /* Portfolio */
+    .portfolio-layout { display: grid; grid-template-columns: 480px 1fr; gap: 86px; margin-top: 52px; }
+    .donut-wrap { position: relative; width: 390px; height: 390px; }
+    .donut { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--purple) 0 44%, #ececf1 44% 100%); }
+    .donut::after { content: ""; position: absolute; inset: 74px; border-radius: 50%; background: white; }
+    .donut-label { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; text-align: center; }
+    .donut-label strong { font-size: 80px; line-height: .9; letter-spacing: -.065em; }
+    .donut-label span { margin-top: 12px; color: var(--muted); font-size: 16px; }
+    .portfolio-copy { border-top: 2px solid var(--ink); }
+    .vertical { display: grid; grid-template-columns: 170px 1fr 150px; align-items: center; min-height: 82px; border-bottom: 1px solid var(--line); }
+    .vertical b { font-size: 21px; }
+    .vertical p { color: var(--muted); font-size: 17px; line-height: 1.35; }
+    .vertical span { justify-self: end; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--purple); }
+    .retention { margin-top: 30px; display: flex; align-items: baseline; gap: 18px; }
+    .retention strong { font-size: 66px; letter-spacing: -.06em; color: #169c4c; }
+    .retention span { font-size: 19px; color: var(--muted); }
+
+    /* Case slides */
+    .case-layout { display: grid; grid-template-columns: 370px 1fr; gap: 86px; margin-top: 55px; }
+    .case-big { padding-top: 18px; }
+    .case-big .case-name { font-size: 70px; line-height: .95; letter-spacing: -.055em; font-weight: 700; }
+    .case-big .case-sub { margin-top: 18px; color: var(--muted); font-size: 19px; line-height: 1.35; }
+    .case-big .case-result { margin-top: 68px; }
+    .case-result b { display: block; color: var(--purple); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; }
+    .case-result strong { display: block; margin-top: 10px; font-size: 35px; line-height: 1.12; letter-spacing: -.03em; }
+    .case-flow { border-top: 2px solid var(--ink); }
+    .flow-row { display: grid; grid-template-columns: 85px 230px 1fr; column-gap: 25px; padding: 25px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .flow-row .step { font-size: 13px; color: var(--purple); letter-spacing: .12em; font-weight: 700; }
+    .flow-row h3 { font-size: 21px; }
+    .flow-row p { color: var(--muted); font-size: 17px; line-height: 1.4; }
+    .recovery-line { margin-top: 28px; height: 105px; position: relative; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .recovery-line svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .recovery-line .month { position: absolute; bottom: -25px; color: var(--muted); font-size: 12px; }
+    .recovery-line .m1 { left: 4%; } .recovery-line .m2 { left: 46%; } .recovery-line .m3 { right: 3%; }
+
+    .negotiation { margin-top: 45px; }
+    .money-compare { display: grid; grid-template-columns: 1fr 110px 1fr; align-items: end; gap: 26px; }
+    .money-block { border-bottom: 10px solid var(--line); padding-bottom: 18px; }
+    .money-block.final { border-color: var(--green); }
+    .money-block small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; }
+    .money-block strong { display: block; margin-top: 9px; font-size: 76px; letter-spacing: -.06em; }
+    .money-arrow { text-align: center; padding-bottom: 30px; color: var(--purple); font-size: 47px; }
+    .saved { margin-top: 28px; font-size: 23px; }
+    .saved b { color: #15994a; font-size: 31px; }
+
+    /* Culture */
+    .culture-layout { display: grid; grid-template-columns: 370px 1fr; gap: 75px; margin-top: 44px; }
+    .culture-thesis { font-size: 31px; line-height: 1.25; letter-spacing: -.025em; padding-top: 10px; }
+    .culture-thesis strong { color: var(--purple); }
+    .value-list { border-top: 2px solid var(--ink); }
+    .value { display: grid; grid-template-columns: 32px 360px minmax(0, 1fr); column-gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .value .letter { color: var(--purple); font-weight: 700; }
+    .value h3 { font-size: 19px; }
+    .value p { color: var(--muted); font-size: 15px; line-height: 1.35; }
+
+    /* H2 target */
+    .h2-layout { margin-top: 48px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 78px; }
+    .north-star { position: relative; border-top: 2px solid var(--ink); padding-top: 35px; }
+    .north-star .big-money { font-size: 91px; line-height: .95; font-weight: 700; letter-spacing: -.07em; color: var(--purple); }
+    .north-star .profit { margin-top: 18px; display: flex; gap: 18px; align-items: baseline; font-size: 22px; }
+    .north-star .profit strong { font-size: 44px; letter-spacing: -.04em; }
+    .goal-lines { border-top: 2px solid var(--ink); }
+    .goal-line { display: grid; grid-template-columns: 150px 1fr; padding: 25px 0; border-bottom: 1px solid var(--line); }
+    .goal-line b { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; color: var(--muted); padding-top: 4px; }
+    .goal-line p { font-size: 21px; line-height: 1.35; }
+    .goal-line strong { color: var(--purple); }
+    .markets { display: flex; gap: 13px; margin-top: 34px; }
+    .market { width: 105px; height: 105px; display: grid; place-content: center; border: 1px solid var(--line); font-size: 27px; font-weight: 700; }
+    .market:nth-child(2) { background: var(--lavender); border-color: transparent; }
+    .market:nth-child(3) { background: var(--mint); border-color: transparent; }
+
+    /* Execution */
+    .priority-layout { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 76px; }
+    .priority-col { border-top: 2px solid var(--ink); }
+    .priority-col > h3 { margin: 22px 0 10px; font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--purple); }
+    .priority-row { display: grid; grid-template-columns: 155px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .priority-row b { font-size: 20px; }
+    .priority-row p { color: var(--muted); font-size: 16px; line-height: 1.35; }
+    .acquisition { margin-top: 28px; padding: 24px 28px; background: var(--ink); color: white; display: grid; grid-template-columns: 245px 1fr; gap: 26px; align-items: center; }
+    .acquisition h3 { font-size: 22px; }
+    .acquisition p { color: #cfcfd3; font-size: 16px; line-height: 1.4; }
+
+    /* Outlook */
+    .outlook-grid { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 74px; }
+    .outlook-col { border-top: 2px solid var(--ink); }
+    .outlook-col > h3 { margin: 20px 0 4px; font-size: 15px; text-transform: uppercase; letter-spacing: .12em; }
+    .signal { position: relative; padding: 20px 0 20px 38px; border-bottom: 1px solid var(--line); }
+    .signal::before { content: "↗"; position: absolute; left: 0; top: 21px; color: #15994a; font-size: 22px; font-weight: 700; }
+    .risk .signal::before { content: "!"; color: var(--purple); }
+    .signal b { display: block; font-size: 19px; margin-bottom: 5px; }
+    .signal p { color: var(--muted); font-size: 15px; line-height: 1.35; }
+
+    /* Close */
+    .close { background: linear-gradient(118deg, #fff 0 63%, var(--lavender) 63% 100%); }
+    .close-copy { margin-top: 62px; width: 885px; }
+    .close h2 { font-size: 58px; }
+    .ask { margin-top: 45px; border-left: 10px solid var(--green); padding: 23px 0 23px 30px; }
+    .ask b { font-size: 17px; color: var(--purple); text-transform: uppercase; letter-spacing: .12em; }
+    .ask p { margin-top: 10px; font-size: 24px; line-height: 1.35; max-width: 770px; }
+    .close-points { margin-top: 44px; display: flex; gap: 44px; }
+    .close-point { width: 190px; }
+    .close-point strong { display: block; font-size: 36px; color: var(--purple); }
+    .close-point span { display: block; margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.3; }
+    .close-mark { position: absolute; right: 100px; top: 248px; width: 330px; height: 330px; }
+    .close-mark::before, .close-mark::after { content: ""; position: absolute; }
+    .close-mark::before { inset: 0 0 auto auto; width: 210px; height: 210px; background: var(--purple); }
+    .close-mark::after { left: 0; bottom: 0; width: 210px; height: 210px; background: var(--green); mix-blend-mode: multiply; }
+    .close-mark span { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; font-size: 88px; font-weight: 700; letter-spacing: -.06em; }
+
+    /* Agenda */
+    .agenda-slide {
+      padding: 0;
+      background:
+        radial-gradient(circle at 88% 25%, rgb(150 68 255 / 9%), transparent 35%),
+        radial-gradient(circle at 92% 75%, rgb(103 237 147 / 10%), transparent 30%),
+        linear-gradient(135deg, #ffffff 0%, #fbfbfe 45%, #f2f5ff 100%);
+    }
+    .agenda-title {
+      position: absolute;
+      left: 82px;
+      top: 75px;
+      font-size: 72px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .agenda-list {
+      position: absolute;
+      left: 520px;
+      right: 82px;
+      top: 130px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .agenda-item {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding: 18px 28px;
+      border-radius: 8px;
+    }
+    .agenda-item.active-item {
+      background: #edf1fe;
+    }
+    .agenda-num {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--purple);
+      letter-spacing: -.02em;
+      min-width: 55px;
+    }
+    .agenda-text {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.02em;
+    }
+    .agenda-footer {
+      position: absolute;
+      left: 82px;
+      right: 82px;
+      bottom: 45px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .agenda-footer .brand {
+      position: static;
+      width: 140px;
+      height: auto;
+    }
+    .agenda-footer .site-url {
+      font-size: 16px;
+      color: #8b8990;
+      font-style: italic;
+      letter-spacing: .02em;
+    }
+
+    /* Thank You */
+    .thank-you-slide {
+      padding: 0;
+      background:
+        radial-gradient(circle at 82% 20%, rgb(103 237 147 / 18%), transparent 28%),
+        radial-gradient(circle at 75% 75%, rgb(150 68 255 / 15%), transparent 32%),
+        linear-gradient(132deg, #ffffff 0 58%, #f5f0ff 58% 100%);
+    }
+    .thank-you-copy {
+      position: absolute;
+      left: 96px;
+      top: 230px;
+      width: 780px;
+    }
+    .thank-you-copy h1 {
+      font-size: 86px;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+    .thank-you-sub {
+      margin-top: 20px;
+      font-size: 28px;
+      line-height: 1.35;
+      color: var(--muted);
+      letter-spacing: -.02em;
+    }
+    .thank-you-meta {
+      margin-top: 48px;
+      display: flex;
+      gap: 50px;
+      font-size: 17px;
+      border-top: 2px solid var(--ink);
+      padding-top: 32px;
+      width: 680px;
+    }
+    .thank-you-meta strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+    .thank-you-visual {
+      position: absolute;
+      right: 120px;
+      top: 200px;
+      width: 440px;
+      height: 440px;
+      display: grid;
+      place-items: center;
+    }
+    .thank-you-badge {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+    .badge-block {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+    }
+    .badge-block.purple-box {
+      left: 0;
+      top: 0;
+      background: var(--purple);
+    }
+    .badge-block.green-box {
+      right: 0;
+      bottom: 0;
+      background: var(--green);
+      mix-blend-mode: multiply;
+    }
+    .thank-you-badge span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -.05em;
+      color: #111;
+      z-index: 2;
+    }
+
+    /* Presenter chrome */
+    .controls {
+      position: fixed;
+      left: 50%;
+      bottom: 15px;
+      z-index: 10;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 999px;
+      color: white;
+      background: rgb(17 17 17 / 82%);
+      backdrop-filter: blur(10px);
+      transition: opacity .2s ease;
+    }
+    .controls button { border: 0; background: transparent; color: inherit; width: 34px; height: 30px; border-radius: 999px; cursor: pointer; }
+    .controls button:hover { background: rgb(255 255 255 / 13%); }
+    .counter { min-width: 52px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--purple), var(--green)); z-index: 11; transition: width .25s ease; }
+    .notes {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 64px;
+      z-index: 12;
+      width: min(480px, calc(100vw - 44px));
+      max-height: 38vh;
+      overflow: auto;
+      padding: 20px 22px;
+      border-radius: 12px;
+      color: #fff;
+      background: rgb(17 17 17 / 92%);
+      box-shadow: 0 18px 60px rgb(0 0 0 / 25%);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .notes.visible { display: block; }
+    .help { color: #c9c7ce; margin-top: 10px; font-size: 12px; }
+
+    @media (pointer: coarse) { .controls { opacity: 1 !important; } }
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      body { overflow: visible; background: #fff; }
+      .stage, .deck { position: static; width: auto; height: auto; display: block; transform: none; box-shadow: none; }
+      .slide { position: relative; display: block !important; width: 16in; height: 9in; page-break-after: always; }
+      .controls, .progress, .notes { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Presentation">
+    <div class="deck" id="deck">
+
+      <section class="slide cover active" data-note="Open with the headline: Promotion presentation highlighting H1 achievements, crisis leadership, cultural values, and H2 strategic growth plan.">
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="cover-copy">
+          <h1>Promotion<br><span>Presentation.</span></h1>
+          <div class="cover-meta">
+            <div><strong>Presented by</strong>Claire</div>
+            <div><strong>Role</strong>Client Growth Manager · Vietnam</div>
+            <div><strong>Department</strong>Affiliate</div>
+          </div>
+        </div>
+        <div class="cover-visual" aria-hidden="true">
+          <div class="window one">
+            <div class="window-bar"><i></i><i></i><i></i></div>
+            <svg class="spark" viewBox="0 0 445 215" preserveAspectRatio="none">
+              <path d="M0 160 C55 157 63 102 120 117 S205 48 256 89 S336 53 445 31" fill="none" stroke="#9644ff" stroke-width="5"/>
+              <path d="M0 177 C78 126 90 172 155 139 S250 128 300 94 S378 102 445 69" fill="none" stroke="#67ed93" stroke-width="5"/>
+            </svg>
+          </div>
+          <div class="window two">
+            <svg viewBox="0 0 355 170" preserveAspectRatio="none">
+              <line x1="28" y1="35" x2="327" y2="35" stroke="#ececf0"/>
+              <line x1="28" y1="85" x2="327" y2="85" stroke="#ececf0"/>
+              <line x1="28" y1="135" x2="327" y2="135" stroke="#ececf0"/>
+              <path d="M28 132 L95 104 L145 117 L205 60 L265 81 L327 34" fill="none" stroke="#111" stroke-width="4"/>
+            </svg>
+          </div>
+          <div class="window three">
+            <svg viewBox="0 0 295 150">
+              <circle cx="62" cy="75" r="34" fill="none" stroke="#9644ff" stroke-width="12" stroke-dasharray="148 70"/>
+              <circle cx="147" cy="75" r="34" fill="none" stroke="#67ed93" stroke-width="12" stroke-dasharray="105 113"/>
+              <circle cx="232" cy="75" r="34" fill="none" stroke="#111" stroke-width="12" stroke-dasharray="172 46"/>
+            </svg>
+          </div>
+          <div class="cover-mark">↗</div>
+        </div>
+      </section>
+
+      <section class="slide agenda-slide" data-note="Walk through the agenda: Self-introduction, H1 performance highlights, case studies demonstrating readiness, cultural values, H2 strategic plan, and future market outlook.">
+        <h1 class="agenda-title">AGENDA</h1>
+        <div class="agenda-list">
+          <div class="agenda-item active-item">
+            <span class="agenda-num">01</span>
+            <span class="agenda-text">Self Introduction</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">02</span>
+            <span class="agenda-text">Performance Review &amp; Milestones</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">03</span>
+            <span class="agenda-text">Next-Level Readiness &amp; Innovation</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">04</span>
+            <span class="agenda-text">Mobvista Cultural Value Self-evaluation</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">05</span>
+            <span class="agenda-text">Strategic Development Plan</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-num">06</span>
+            <span class="agenda-text">Insights &amp; Future Outlook</span>
+          </div>
+        </div>
+        <div class="agenda-footer">
+          <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+          <span class="site-url">www.mobvista.com</span>
+        </div>
+      </section>
+
+      <section class="slide" data-note="Introduce yourself in one sentence, then connect your first year at Nativex to the operating mindset you bring: sharp, agile and forward-moving. 50 seconds.">
+        <div class="edge split"></div>
+        <p class="section-kicker">01 · About me</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>An AdTech strategist energized by the pace of mobile growth</h2></div>
+        <div class="about-grid">
+          <div>
+            <p class="about-statement">I thrive where <span class="accent">commercial ambition</span>, rapid learning and measurable impact come together.</p>
+            <div class="first-year"><strong>1</strong><span>year with Nativex, completed in July 2026</span></div>
+          </div>
+          <div class="profile-lines">
+            <div class="profile-line"><b>Based in</b><span>Vietnam</span></div>
+            <div class="profile-line"><b>Domain</b><span>Mobile advertising ecosystem</span></div>
+            <div class="profile-line"><b>Operating style</b><span>Sharp · Agile · Relentlessly forward</span></div>
+            <div class="profile-line"><b>Focus</b><span>Profitable growth and durable client partnerships</span></div>
+          </div>
+        </div>
+        <div class="footer"><span>Claire · Promotion Review</span><span class="slide-no">03 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Lead with the three numbers. Revenue reached 102% of target, profit reached 108%, and margins stayed robust. Then mention the global partner rankings as independent evidence of execution quality. 1 minute 15 seconds.">
+        <div class="edge"></div>
+        <p class="section-kicker">02 · Performance review & milestones</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>H1 closed above plan—with profit growing faster than revenue</h2></div>
+        <div class="score-grid">
+          <div class="metric">
+            <p class="metric-label">Revenue</p>
+            <div class="metric-value">$670,238</div>
+            <p class="metric-target"><b>102%</b> of H1 target</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Profit</p>
+            <div class="metric-value">$316,875</div>
+            <p class="metric-target"><b>108%</b> of H1 target</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Partner ranking</p>
+            <div class="metric-value">#1 · #2</div>
+            <p class="metric-target"><b>iKame</b> · GreenSM globally</p>
+          </div>
+        </div>
+        <div class="margin-ribbon">
+          <strong>40–50%</strong>
+          <div class="margin-track" aria-label="40 to 50 percent profit margin"></div>
+          <p class="rank">Robust margins across<br><b>major gaming campaigns</b></p>
+        </div>
+        <div class="footer"><span>Source: H1 2026 performance data</span><span class="slide-no">04 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Explain that casual games remained the engine, while new verticals reduced concentration risk. Call out Varmeta, Techcombank and Gapu, then close with retention and new GEO exploration. 1 minute 15 seconds.">
+        <div class="edge green"></div>
+        <p class="section-kicker">02 · Performance review & milestones</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>Protected the core engine while opening three new growth paths</h2></div>
+        <div class="portfolio-layout">
+          <div>
+            <div class="donut-wrap">
+              <div class="donut"></div>
+              <div class="donut-label"><strong>44%</strong><span>of H1 revenue<br>from US casual games</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="portfolio-copy">
+              <div class="vertical"><b>Varmeta</b><p>Positive early iOS traction; first Vietnam IAP case study</p><span>IAP apps</span></div>
+              <div class="vertical"><b>Techcombank</b><p>Consistent user quality, growing volume and solid CASA ratio</p><span>Banking</span></div>
+              <div class="vertical"><b>Gapu</b><p>Steady delivery with robust revenue and profitability</p><span>Casual</span></div>
+            </div>
+            <div class="retention"><strong>53%</strong><span>customer retention, with expansion into TH, PH, Laos, RU, UK and DE</span></div>
+          </div>
+        </div>
+        <div class="footer"><span>Portfolio diversification · H1 2026</span><span class="slide-no">05 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Frame this as next-level crisis leadership. In the critical fourth month, the account paused. You became the bridge across client, CSM and AppLovin MAX, rebuilt the workflow, and restored growth by March. 1 minute 25 seconds.">
+        <div class="edge"></div>
+        <p class="section-kicker">03 · Next-level readiness & innovation</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>iKame: turned an IVT shutdown into a stronger operating model</h2></div>
+        <div class="case-layout">
+          <div class="case-big">
+            <div class="case-name">Pause<br>→ recovery</div>
+            <p class="case-sub">February 2026 · Month 4 of the partnership</p>
+            <div class="case-result"><b>Result</b><strong>Campaigns resumed in March—with full volume recovery and stronger MoM growth.</strong></div>
+          </div>
+          <div>
+            <div class="case-flow">
+              <div class="flow-row"><span class="step">01 · VERIFY</span><h3>Own the issue</h3><p>Acted as the primary point of contact and immediately verified the AppLovin MAX IVT warning.</p></div>
+              <div class="flow-row"><span class="step">02 · ALIGN</span><h3>Find root cause</h3><p>Bridged iKame and CSM in an emergency alignment meeting; reset workflows and preventive protocols.</p></div>
+              <div class="flow-row"><span class="step">03 · REBUILD</span><h3>Restore confidence</h3><p>Engaged AppLovin MAX for an objective third-party damage assessment and a fact-based recovery path.</p></div>
+            </div>
+            <div class="recovery-line" aria-label="Campaign pause in February and stronger recovery after March">
+              <svg viewBox="0 0 800 105" preserveAspectRatio="none">
+                <path d="M0 47 C120 37 175 40 285 62 C345 76 380 95 410 92 C470 88 505 51 580 39 C650 29 720 22 800 10" fill="none" stroke="#9644ff" stroke-width="6" />
+                <circle cx="410" cy="92" r="8" fill="#111"/><circle cx="580" cy="39" r="8" fill="#67ed93"/>
+              </svg>
+              <span class="month m1">PRE-CRISIS</span><span class="month m2">FEB · PAUSE</span><span class="month m3">MAR+ · RECOVERY</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Case: iKame Games</span><span class="slide-no">06 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Use the contrast between $10K and $2K. Emphasize that the decision was grounded in cross-checking other affiliate networks, not instinct. This protected margin while preserving the relationship and optimization room. 1 minute 15 seconds.">
+        <div class="edge green"></div>
+        <p class="section-kicker">03 · Next-level readiness & innovation</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>GreenSM: challenged an unsupported claim and protected margin</h2></div>
+        <div class="case-layout">
+          <div class="case-big">
+            <div class="case-name">Facts<br>over bluff</div>
+            <p class="case-sub">AppsFlyer vs. backend data discrepancy</p>
+            <div class="case-result"><b>Negotiation stance</b><strong>Firm, factual and transparent—without giving away future leverage.</strong></div>
+          </div>
+          <div class="negotiation">
+            <div class="money-compare">
+              <div class="money-block"><small>Client demand</small><strong>$10K</strong></div>
+              <div class="money-arrow">→</div>
+              <div class="money-block final"><small>Final settlement</small><strong>$2K</strong></div>
+            </div>
+            <p class="saved"><b>$8K protected</b> through cross-network validation and a credible volume-halt position.</p>
+            <div class="case-flow" style="margin-top: 36px">
+              <div class="flow-row"><span class="step">CHECK</span><h3>Test the claim</h3><p>Cross-checked with other affiliate networks and exposed the compensation benchmark as unsupported.</p></div>
+              <div class="flow-row"><span class="step">DECIDE</span><h3>Hold the line</h3><p>Made the traffic risk explicit if an unreasonable demand continued.</p></div>
+              <div class="flow-row"><span class="step">PROTECT</span><h3>Preserve upside</h3><p>Reduced the penalty by 80% and kept room for CSM to optimize performance.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Case: GreenSM</span><span class="slide-no">07 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Do not read all five rows. Pick two examples—Keep Starting Up through Varmeta, and Backbone through GreenSM—then explain that the other values show the same operating system. 1 minute 15 seconds.">
+        <div class="edge split"></div>
+        <p class="section-kicker">04 · Mobvista cultural value self-evaluation</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>Values translated into decisions, not statements</h2></div>
+        <div class="culture-layout">
+          <p class="culture-thesis">My strongest evidence is where <strong>initiative, facts and long-term value</strong> shaped the outcome.</p>
+          <div class="value-list">
+            <div class="value"><span class="letter">A</span><h3>Keep Starting Up</h3><p>Pioneered the Varmeta IAP model without a prior Vietnam case study.</p></div>
+            <div class="value"><span class="letter">B</span><h3>Ownership</h3><p>Verified the iKame IVT warning early and drove root-cause action.</p></div>
+            <div class="value"><span class="letter">C</span><h3>Simple & Reliable</h3><p>Used cross-network facts to keep GSM negotiation objective.</p></div>
+            <div class="value"><span class="letter">D</span><h3>Backbone; Disagree & Commit</h3><p>Pushed back firmly and reduced the penalty from $10K to $2K.</p></div>
+            <div class="value"><span class="letter">E</span><h3>Believe in Compound Interest</h3><p>Built sustainable workflows and optimization room beyond the immediate win.</p></div>
+          </div>
+        </div>
+        <div class="footer"><span>Self-evaluation · H1 2026</span><span class="slide-no">08 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Shift to H2. Anchor on revenue and profit, then state the client and churn goals. The ambition is broader than topline: stronger existing accounts, ten new clients, and a top-market position. 1 minute 10 seconds.">
+        <div class="edge"></div>
+        <p class="section-kicker">05 · Strategic development plan</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>H2 north star: profitable scale with a more diversified base</h2></div>
+        <div class="h2-layout">
+          <div class="north-star">
+            <p class="eyebrow">Revenue target</p>
+            <div class="big-money">$813,535</div>
+            <p class="profit"><span>Profit target</span><strong>$381,540</strong></p>
+            <div class="markets" aria-label="Priority markets"><div class="market">PK</div><div class="market">TH</div><div class="market">MY</div></div>
+          </div>
+          <div class="goal-lines">
+            <div class="goal-line"><b>Acquire</b><p><strong>10</strong> new clients</p></div>
+            <div class="goal-line"><b>Expand</b><p><strong>20%</strong> growth on existing accounts</p></div>
+            <div class="goal-line"><b>Retain</b><p>Keep churn below <strong>30%</strong></p></div>
+            <div class="goal-line"><b>Rank</b><p>Top 3 Games & Apps · Top 5 Non-Gaming</p></div>
+          </div>
+        </div>
+        <div class="footer"><span>H2 2026 business goals</span><span class="slide-no">09 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Explain the plan in two layers: diversify verticals and deepen named key accounts. Then describe the acquisition engine—direct B2B, referrals and co-hosted webinars. 1 minute 25 seconds.">
+        <div class="edge green"></div>
+        <p class="section-kicker">05 · Strategic development plan</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>Execution focus: new verticals, deeper accounts, repeatable acquisition</h2></div>
+        <div class="priority-layout">
+          <div class="priority-col">
+            <h3>Vertical focus</h3>
+            <div class="priority-row"><b>E-commerce</b><p>Add CPS campaigns to diversify the product mix.</p></div>
+            <div class="priority-row"><b>OTT & Streaming</b><p>Capture rising legitimate-platform UA demand.</p></div>
+            <div class="priority-row"><b>Banking & Finance</b><p>Build on Techcombank quality and MMP adoption.</p></div>
+          </div>
+          <div class="priority-col">
+            <h3>Key account scaling</h3>
+            <div class="priority-row"><b>iKame</b><p>New game titles and partnership with the app team.</p></div>
+            <div class="priority-row"><b>GreenSM</b><p>Launch retargeting campaigns in Vietnam.</p></div>
+            <div class="priority-row"><b>TCB · Varmeta</b><p>New sources, higher volume and better Android performance.</p></div>
+          </div>
+        </div>
+        <div class="acquisition"><h3>New-customer engine</h3><p>Direct B2B meetings & events · referral partnerships with AppsFlyer, Adjust and Airbridge · co-hosted webinars with analytics platforms and MMPs.</p></div>
+        <div class="footer"><span>H2 2026 execution priorities</span><span class="slide-no">10 / 13</span></div>
+      </section>
+
+      <section class="slide" data-note="Present the opportunity and risk together. Budgets and models are shifting, creating openings in OTT and fintech, but fraud, localized competition and gaming dependency raise the urgency to diversify. 1 minute 20 seconds.">
+        <div class="edge blue"></div>
+        <p class="section-kicker">06 · Insights & future outlook</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="title-row"><h2>The market is moving—diversification is both the opportunity and the hedge</h2></div>
+        <div class="outlook-grid">
+          <div class="outlook-col">
+            <h3 class="green-ink">Emerging opportunities</h3>
+            <div class="signal"><b>IAA spend migration</b><p>US budgets are shifting toward VN, TR, JP and KR.</p></div>
+            <div class="signal"><b>Hybrid monetization</b><p>IAA products are relying more heavily on IAP revenue.</p></div>
+            <div class="signal"><b>Premium UA surge</b><p>Legitimate TV and OTT apps are gaining spend in Vietnam.</p></div>
+            <div class="signal"><b>Fintech diversification</b><p>Investment apps are upgrading MMPs and testing alternative UA.</p></div>
+          </div>
+          <div class="outlook-col risk">
+            <h3 class="purple">Risks & headwinds</h3>
+            <div class="signal"><b>Ad fraud</b><p>Higher churn, negative sentiment and slower onboarding.</p></div>
+            <div class="signal"><b>Localized competition</b><p>Chinese and Indian networks are building Vietnam sales teams.</p></div>
+            <div class="signal"><b>Vertical dependency</b><p>A cooling VN gaming market exposes concentration risk.</p></div>
+          </div>
+        </div>
+        <div class="footer"><span>Market observations · H2 outlook</span><span class="slide-no">11 / 13</span></div>
+      </section>
+
+      <section class="slide close" data-note="Close with one specific request: more CPA team bandwidth. Tie it directly to performance tracking, faster execution, CVR and volume. Finish by restating the three-part readiness case. 55 seconds.">
+        <div class="edge split"></div>
+        <p class="section-kicker">06 · Insights & future outlook</p>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" />
+        <div class="close-copy">
+          <p class="eyebrow">Resource alignment</p>
+          <h2>Scale the CPA team’s capacity to protect the next stage of growth</h2>
+          <div class="ask">
+            <b>Recommendation</b>
+            <p>Allocate additional CPA bandwidth for rigorous tracking, faster campaign execution, targeted scaling and stronger CVR.</p>
+          </div>
+          <div class="close-points">
+            <div class="close-point"><strong>Exceed</strong><span>H1 targets with healthy margins</span></div>
+            <div class="close-point"><strong>Protect</strong><span>accounts through decisive crisis leadership</span></div>
+            <div class="close-point"><strong>Scale</strong><span>H2 through focused diversification</span></div>
+          </div>
+        </div>
+        <div class="close-mark" aria-hidden="true"><span>H2</span></div>
+        <div class="footer"><span>Claire · Promotion Review · H1 2026</span><span class="slide-no">12 / 13</span></div>
+      </section>
+
+      <section class="slide thank-you-slide" data-note="Thank the leadership team and colleagues for the continuous support. Open the floor for feedback, questions and discussion.">
+        <div class="edge split"></div>
+        <img class="brand" src="./assets/mobvista-logo.svg" alt="Mobvista" style="position: absolute; left: 82px; top: 62px; width: 182px; right: auto;" />
+        <div class="thank-you-copy">
+          <h1>Thank <span class="purple">You.</span></h1>
+          <p class="thank-you-sub">Open for Q&amp;A and Discussion</p>
+          <div class="thank-you-meta">
+            <div><strong>Presenter</strong>Claire</div>
+            <div><strong>Role</strong>Client Growth Manager · Vietnam</div>
+            <div><strong>Department</strong>Affiliate</div>
+          </div>
+        </div>
+        <div class="thank-you-visual" aria-hidden="true">
+          <div class="thank-you-badge">
+            <div class="badge-block purple-box"></div>
+            <div class="badge-block green-box"></div>
+            <span>Mobvista</span>
+          </div>
+        </div>
+        <div class="footer" style="left: 82px; right: 82px;">
+          <span>Claire · Promotion Presentation</span>
+          <span class="slide-no">13 / 13</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="controls" aria-label="Presentation controls">
+    <button id="prev" type="button" aria-label="Previous slide">←</button>
+    <span class="counter" id="counter">1 / 13</span>
+    <button id="next" type="button" aria-label="Next slide">→</button>
+    <button id="full" type="button" aria-label="Toggle fullscreen">⛶</button>
+    <button id="noteButton" type="button" aria-label="Toggle speaker notes">N</button>
+  </div>
+  <div class="progress" id="progress"></div>
+  <aside class="notes" id="notes" aria-live="polite"></aside>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const notes = document.getElementById('notes');
+    let current = Math.max(0, Math.min(slides.length - 1, Number(location.hash.slice(1)) - 1 || 0));
+
+    function fitDeck() {
+      const scale = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+      document.documentElement.style.setProperty('--scale', scale);
+    }
+
+    function show(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      notes.innerHTML = `<strong>Speaker note · Slide ${current + 1}</strong><br>${slides[current].dataset.note}<div class="help">Keys: ← → navigate · F fullscreen · N notes · Home/End jump</div>`;
+      history.replaceState(null, '', `#${current + 1}`);
+    }
+
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
+    document.getElementById('full').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    document.getElementById('noteButton').addEventListener('click', () => notes.classList.toggle('visible'));
+
+    window.addEventListener('keydown', (event) => {
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+      if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+      if (event.key === 'Home') show(0);
+      if (event.key === 'End') show(slides.length - 1);
+      if (event.key.toLowerCase() === 'f') document.getElementById('full').click();
+      if (event.key.toLowerCase() === 'n') notes.classList.toggle('visible');
+    });
+
+    let touchStartX = 0;
+    window.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, { passive: true });
+    window.addEventListener('touchend', e => {
+      const delta = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(delta) > 55) show(current + (delta < 0 ? 1 : -1));
+    }, { passive: true });
+
+    window.addEventListener('resize', fitDeck);
+    fitDeck();
+    show(current);
+  </script>
+</body>
+</html>
